@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADAPT Lab - Cognitive Interview Protocol</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#f5f5f5;color:#333;line-height:1.6;font-size:14px}
+    .container{max-width:960px;margin:0 auto;padding:20px;padding-bottom:100px}
+    header{background:#fff;padding:20px 30px;border-radius:8px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+    .logo{display:flex;align-items:center;gap:15px}
+    .logo-icon{width:60px;height:70px}
+    .logo-text h1{color:#722F37;font-size:28px;font-weight:700;letter-spacing:2px;border-bottom:3px solid #C9A227;padding-bottom:5px}
+    .logo-text p{color:#C9A227;font-size:12px;margin-top:5px}
+    .section{background:#fff;padding:25px;border-radius:8px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+    .section h2{color:#722F37;border-bottom:2px solid #C9A227;padding-bottom:10px;margin-bottom:20px;font-size:20px}
+    .section h3{color:#722F37;margin:20px 0 10px;font-size:16px}
+    label{display:block;margin-bottom:5px;font-weight:500;color:#555}
+    input[type="text"],input[type="number"],input[type="datetime-local"],textarea,select{width:100%;padding:8px 10px;border:1px solid #ddd;border-radius:5px;font-size:13px;margin-bottom:12px;transition:border-color .3s}
+    input:focus,textarea:focus,select:focus{outline:none;border-color:#C9A227}
+    textarea{min-height:70px;resize:vertical}
+    .checkbox-group,.radio-group{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+    .checkbox-group label,.radio-group label{display:flex;align-items:center;gap:5px;font-weight:normal;cursor:pointer;font-size:13px}
+    input[type="checkbox"],input[type="radio"]{accent-color:#722F37;width:16px;height:16px}
+    .script-box{background:#FFF8E7;border-left:4px solid #C9A227;padding:12px 15px;margin:12px 0;font-style:italic;border-radius:0 5px 5px 0;font-size:13px}
+    .probe-list{background:#f9f9f9;padding:12px 15px;border-radius:5px;margin:10px 0;font-size:13px}
+    .probe-list ul{margin-left:18px}
+    .probe-list li{margin-bottom:6px}
+    .add-btn{background:#C9A227;color:#fff;border:none;padding:7px 14px;border-radius:5px;cursor:pointer;font-size:13px;margin-top:8px}
+    .add-btn:hover{background:#b08f1f}
+    .remove-btn{background:#dc3545;color:#fff;border:none;padding:4px 8px;border-radius:3px;cursor:pointer;font-size:11px}
+    .download-btn{background:#722F37;color:#fff;border:none;padding:14px 28px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:700;display:block;width:100%;margin-top:20px}
+    .download-btn:hover{background:#5a252c}
+    .nav-buttons{display:flex;justify-content:space-between;margin-top:25px;padding-top:20px;border-top:2px solid #eee}
+    .nav-btn{padding:10px 22px;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .3s}
+    .nav-btn.prev{background:#f0f0f0;color:#555}.nav-btn.prev:hover{background:#e0e0e0}
+    .nav-btn.next{background:#722F37;color:#fff}.nav-btn.next:hover{background:#5a252c}
+    .nav-btn:disabled{opacity:.4;cursor:not-allowed}
+    .nav-tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:20px;background:#fff;padding:8px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+    .nav-tab{padding:8px 12px;background:#f0f0f0;border:none;border-radius:5px;cursor:pointer;font-size:12px;transition:all .3s}
+    .nav-tab:hover{background:#e0e0e0}.nav-tab.active{background:#722F37;color:#fff}
+    .tab-content{display:none}.tab-content.active{display:block}
+    .timestamp{font-size:12px;color:#888;margin-bottom:20px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .probe-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+    .probe-table th,.probe-table td{border:1px solid #ddd;padding:8px;text-align:left}
+    .probe-table th{background:#722F37;color:#fff;font-weight:600}
+    .probe-table tr:nth-child(even){background:#fafafa}
+    .note-box{background:#e8f4e8;border-left:4px solid #28a745;padding:10px 12px;margin:12px 0;border-radius:0 5px 5px 0;font-size:12px}
+    .note-box strong{color:#1a5c2a}
+    .priority-tag{display:inline-block;background:#722F37;color:#fff;padding:2px 8px;border-radius:10px;font-size:10px;margin-left:5px}
+    .priority-tag.secondary{background:#888}
+    .item-row{display:grid;grid-template-columns:60px 1fr 1fr 60px;gap:8px;padding:8px;border-bottom:1px solid #eee;align-items:center}
+    .item-row:nth-child(odd){background:#fafafa}
+    .tier-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;color:#fff;margin-right:4px}
+    .tier-badge.t1{background:#2563eb}.tier-badge.t2{background:#d97706}
+    .matrix-item{background:#fff;border:1px solid #e0e0e0;border-radius:8px;margin-bottom:10px;overflow:hidden;transition:box-shadow .2s}
+    .matrix-item:hover{box-shadow:0 2px 10px rgba(0,0,0,.06)}
+    .matrix-item-header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#f8f5f0;cursor:pointer;user-select:none}
+    .matrix-item-header:hover{background:#f0ece3}
+    .item-number{background:#722F37;color:#fff;min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0}
+    .item-text{flex:1;font-size:13px;font-weight:600;color:#333}
+    .item-toggle{font-size:16px;color:#999;transition:transform .2s;flex-shrink:0}
+    .item-toggle.open{transform:rotate(180deg)}
+    .matrix-item-body{display:none;padding:16px;border-top:1px solid #e8e8e8}
+    .matrix-item-body.open{display:block}
+    .response-dimension{margin-bottom:12px;padding:10px;border-radius:6px}
+    .response-dimension.capability{background:#f0f4ff;border-left:3px solid #4a6fa5}
+    .response-dimension.consistency{background:#fff5f0;border-left:3px solid #c9622f}
+    .dim-label{font-weight:700;font-size:12px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+    .dim-label.cap{color:#4a6fa5}.dim-label.con{color:#c9622f}
+    .dim-row{display:grid;grid-template-columns:1fr 80px;gap:8px;align-items:start}
+    .dim-row textarea{min-height:40px;margin-bottom:0;font-size:12px}
+    .dim-row select{margin-bottom:0;font-size:12px}
+    .tier-section{margin-top:12px;border:1px solid #e0e0e0;border-radius:6px;overflow:hidden}
+    .tier-header{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;user-select:none;font-size:12px;font-weight:600}
+    .tier-header:hover{filter:brightness(.97)}
+    .tier-header .tier-toggle{margin-left:auto;font-size:14px;color:#666;transition:transform .2s}
+    .tier-header .tier-toggle.open{transform:rotate(180deg)}
+    .tier-body{display:none;padding:12px;font-size:13px}
+    .tier-body.open{display:block}
+    .t1-header{background:#eff6ff;color:#2563eb;border-bottom:1px solid #dbeafe}
+    .t2-header{background:#fffbeb;color:#d97706;border-bottom:1px solid #fef3c7}
+    .t2-probe-block{margin-bottom:12px;padding:10px;background:#fff;border:1px solid #f0e0c0;border-radius:5px}
+    .t2-probe-block.inactive{opacity:.5}
+    .t2-trigger-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+    .t2-trigger-row label{font-size:11px;display:flex;align-items:center;gap:4px;cursor:pointer}
+    .t2-trigger-row input{width:14px;height:14px}
+    .t2-probe-content{display:none}
+    .t2-probe-content.show{display:block}
+    .fatigue-card{background:#fff;border:2px solid #d97706;border-radius:8px;margin:10px 0;overflow:hidden}
+    .fatigue-card-header{background:#fffbeb;color:#d97706;padding:10px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;font-size:13px;font-weight:600;border-bottom:1px solid #fef3c7}
+    .fatigue-card-header:hover{filter:brightness(.97)}
+    .fatigue-card-body{display:none;padding:16px;font-size:13px}.fatigue-card-body.open{display:block}
+    .fatigue-toggle{font-size:14px;color:#666;transition:transform .2s;margin-left:auto}
+    .fatigue-toggle.open{transform:rotate(180deg)}
+    .item-filter-bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+    .filter-btn{padding:5px 12px;background:#f0f0f0;border:1px solid #ddd;border-radius:20px;font-size:11px;cursor:pointer;transition:all .2s}
+    .filter-btn:hover,.filter-btn.active{background:#722F37;color:#fff;border-color:#722F37}
+    .expand-all-btn{padding:5px 12px;background:#C9A227;color:#fff;border:none;border-radius:20px;font-size:11px;cursor:pointer;margin-left:auto}
+    .decision-rules{background:#f0f4ff;border:1px solid #c7d2fe;border-radius:8px;padding:14px;margin:15px 0;font-size:12px}
+    .decision-rules h4{color:#2563eb;margin-bottom:8px;font-size:13px}
+    .decision-rules ol{margin-left:18px}
+    .decision-rules li{margin-bottom:6px}
+    .quick-note-fab{position:fixed;bottom:30px;right:30px;width:56px;height:56px;background:linear-gradient(135deg,#722F37,#943d47);color:#fff;border:none;border-radius:50%;font-size:26px;cursor:pointer;box-shadow:0 4px 15px rgba(114,47,55,.4);z-index:1000;transition:all .3s;display:flex;align-items:center;justify-content:center}
+    .quick-note-fab:hover{transform:scale(1.1)}.quick-note-fab.has-notes{animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 4px 15px rgba(114,47,55,.4)}50%{box-shadow:0 4px 25px rgba(201,162,39,.6)}}
+    .quick-note-panel{position:fixed;top:0;right:-440px;width:420px;height:100vh;background:#fff;box-shadow:-5px 0 25px rgba(0,0,0,.2);z-index:1001;transition:right .3s ease;display:flex;flex-direction:column}
+    .quick-note-panel.open{right:0}
+    .panel-header{background:linear-gradient(135deg,#722F37,#943d47);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+    .panel-header h3{margin:0;font-size:16px}
+    .close-panel{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+    .panel-tabs{display:flex;border-bottom:2px solid #eee;background:#fafafa}
+    .panel-tab{flex:1;padding:10px;text-align:center;font-size:12px;font-weight:600;cursor:pointer;border:none;background:none;color:#888;border-bottom:3px solid transparent;transition:all .2s}
+    .panel-tab:hover{color:#722F37}.panel-tab.active{color:#722F37;border-bottom-color:#C9A227;background:#fff}
+    .panel-tab-content{display:none;padding:16px;overflow-y:auto}.panel-tab-content.active{display:block}
+    .panel-body{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+    .ref-section{margin-bottom:12px}
+    .ref-section-header{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#f8f5f0;border-radius:5px;cursor:pointer;font-weight:600;font-size:12px;color:#722F37;border:1px solid #e8e0d0}
+    .ref-section-header:hover{background:#f0ece3}
+    .ref-section-header .ref-toggle{margin-left:auto;font-size:13px;color:#999;transition:transform .2s}
+    .ref-section-header .ref-toggle.open{transform:rotate(180deg)}
+    .ref-section-body{display:none;padding:10px;font-size:12px;line-height:1.5}
+    .ref-section-body.open{display:block}
+    .ref-probe-row{display:flex;gap:6px;padding:6px 0;border-bottom:1px solid #f0f0f0;align-items:flex-start}
+    .ref-probe-row:last-child{border-bottom:none}
+    .ref-when{background:#722F37;color:#fff;padding:1px 6px;border-radius:8px;font-size:10px;white-space:nowrap;flex-shrink:0;margin-top:1px}
+    .ref-ask{font-style:italic;color:#555;flex:1;font-size:12px}
+    .ref-quick-probe{padding:5px 8px;background:#fff8e7;border-left:3px solid #C9A227;margin-bottom:4px;border-radius:0 4px 4px 0;font-style:italic;color:#555;font-size:12px}
+    .quick-add-form{padding-bottom:16px;border-bottom:2px solid #C9A227;margin-bottom:12px}
+    .quick-add-form h4{color:#722F37;margin-bottom:12px;font-size:14px}
+    .trigger-buttons{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+    .trigger-btn{padding:4px 9px;background:#f5f5f5;border:1px solid #ddd;border-radius:16px;font-size:10px;cursor:pointer;transition:all .2s}
+    .trigger-btn:hover,.trigger-btn.selected{background:#C9A227;color:#fff;border-color:#C9A227}
+    .quick-textarea{width:100%;min-height:80px;padding:8px;border:2px solid #ddd;border-radius:6px;font-size:12px;resize:vertical;margin-bottom:6px}
+    .quick-textarea:focus{border-color:#C9A227;outline:none}
+    .save-note-btn{width:100%;padding:9px;background:#C9A227;color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:700;cursor:pointer}
+    .saved-note{background:#f9f9f9;border-left:4px solid #C9A227;padding:8px 10px;margin-bottom:8px;border-radius:0 6px 6px 0;position:relative;font-size:12px}
+    .saved-note .note-trigger{display:inline-block;background:#722F37;color:#fff;padding:1px 6px;border-radius:10px;font-size:9px;margin-right:3px;margin-bottom:4px}
+    .saved-note .note-time{font-size:10px;color:#888;margin-bottom:3px}
+    .saved-note .note-text{font-size:12px;line-height:1.4}
+    .saved-note .delete-note{position:absolute;top:4px;right:6px;background:none;border:none;color:#999;cursor:pointer;font-size:14px}
+    .note-count{position:absolute;top:-8px;right:-8px;background:#C9A227;color:#fff;width:22px;height:22px;border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.3);z-index:1000;opacity:0;visibility:hidden;transition:all .3s}
+    .overlay.show{opacity:1;visibility:visible}
+    .keyboard-hint{font-size:10px;color:rgba(255,255,255,.6);margin-top:2px}
+    .empty-notes{text-align:center;color:#999;padding:20px;font-style:italic;font-size:12px}
+    #suggestedProbe{display:none;margin-bottom:8px;padding:8px;background:#f0f4ff;border-left:3px solid #4a6fa5;border-radius:0 6px 6px 0;font-size:11px}
+    @media(max-width:600px){.grid-2{grid-template-columns:1fr}.dim-row{grid-template-columns:1fr}.quick-note-panel{width:100%;right:-100%}.quick-note-fab{bottom:20px;right:20px;width:48px;height:48px;font-size:22px}}
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 60 70"><polygon points="30,5 5,65 15,65 30,25 45,65 55,65" fill="#C9A227" stroke="#722F37" stroke-width="1"/><line x1="12" y1="50" x2="48" y2="50" stroke="#C9A227" stroke-width="4"/></svg>
+      <div class="logo-text"><h1>ADAPT LAB</h1><p>Automation Design Advancing People and Technology</p></div>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('setup')">I. Setup</button>
+    <button class="nav-tab" onclick="showTab('thinkaloud')">II. Think-Aloud</button>
+    <button class="nav-tab" onclick="showTab('condition')">III. Condition</button>
+    <button class="nav-tab" onclick="showTab('probing')">IV. Probing</button>
+    <button class="nav-tab" onclick="showTab('debrief')">V. Debrief</button>
+    <button class="nav-tab" onclick="showTab('observation')">VI. Observation</button>
+    <button class="nav-tab" onclick="showTab('summary')">VII. Summary</button>
+    <button class="nav-tab" onclick="showTab('probelog')">VIII. Probe Log</button>
+  </div>
+
+  <!-- I. SETUP -->
+  <div id="setup" class="tab-content active">
+    <div class="section">
+      <h2>I. Interview Setup &amp; Introduction</h2>
+      <p class="timestamp">Current Date/Time: <span id="currentDateTime"></span></p>
+      <div class="grid-2">
+        <div><label>Interviewer Name</label><input type="text" id="interviewerName"></div>
+        <div><label>Participant ID</label><input type="text" id="participantId"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Interview Date</label><input type="datetime-local" id="interviewDate"></div>
+        <div><label>Duration (minutes)</label><input type="number" id="duration" value="60" min="60" max="75"></div>
+      </div>
+      <h3>Time Allocation</h3>
+      <div class="probe-list"><ul>
+        <li><strong>Total: 60&ndash;75 minutes</strong></li>
+        <li>Pre-briefing: 5 min</li>
+        <li>Think-Aloud Training: 2&ndash;3 min</li>
+        <li>Scenario Familiarization: 5 min</li>
+        <li>Interview (22 items with tiered probing): 40&ndash;50 min</li>
+        <li>Debrief: 8&ndash;10 min</li>
+      </ul></div>
+      <h3>Materials Checklist</h3>
+      <div class="checkbox-group">
+        <label><input type="checkbox" id="mat1"> Consent form</label>
+        <label><input type="checkbox" id="mat2"> Demographic questionnaire</label>
+        <label><input type="checkbox" id="mat3"> Y2 MATRIX instrument</label>
+        <label><input type="checkbox" id="mat4"> Task scenario description</label>
+        <label><input type="checkbox" id="mat5"> Recording device</label>
+        <label><input type="checkbox" id="mat6"> Note-taking template</label>
+        <label><input type="checkbox" id="mat7"> Probe list (this document)</label>
+        <label><input type="checkbox" id="mat8"> Probe decision log (Section VIII)</label>
+      </div>
+      <h3>Introduction Script</h3>
+      <div class="script-box">
+        "Thank you for participating today. We're testing a new tool that evaluates how well machines/technology respond to human needs in different situations. I want to emphasize a few important points:
+        <ol style="margin:8px 0 0 18px;"><li>We're testing the <strong>questionnaire</strong>, not you. There are no right or wrong answers.</li><li>I'll ask you to 'think aloud' as you read and answer questions. I may ask follow-up questions about your thought process as we go.</li><li>After completing the questionnaire, I'll ask you some additional questions about your experience.</li><li>Please be completely honest. If something doesn't make sense, tell me. That feedback is extremely valuable.</li><li>This should take about 60&ndash;75 minutes. Feel free to ask for breaks.</li></ol>
+        Do you have any questions before we begin?"
+      </div>
+      <label><input type="checkbox" id="scriptRead"> Script read to participant</label>
+      <div class="nav-buttons"><button class="nav-btn prev" disabled>&larr; Previous</button><button class="nav-btn next" onclick="goToTab('thinkaloud')">Next &rarr;</button></div>
+    </div>
+  </div>
+
+  <!-- II. THINK-ALOUD -->
+  <div id="thinkaloud" class="tab-content">
+    <div class="section">
+      <h2>II. Think-Aloud Training</h2>
+      <div class="script-box">"Before we begin the actual questionnaire, let's practice thinking aloud. I'll give you a simple question unrelated to our study."</div>
+      <h3>Practice Item</h3>
+      <div class="script-box">"How many windows are in your home?"<br><br>"As you answer, say everything that comes to mind &mdash; what you're picturing, how you're counting, any uncertainty. There's no wrong way to do this."</div>
+      <div class="note-box"><strong>Note:</strong> Let participant practice. Provide feedback if too quiet.</div>
+      <label>Practice quality</label><textarea id="thinkaloudNotes" placeholder="How well did they think aloud?"></textarea>
+      <label><input type="checkbox" id="thinkaloudComplete"> Training complete</label>
+      <div class="script-box">"Great. Please keep doing that throughout the questionnaire."</div>
+      <div class="nav-buttons"><button class="nav-btn prev" onclick="goToTab('setup')">&larr; Previous</button><button class="nav-btn next" onclick="goToTab('condition')">Next &rarr;</button></div>
+    </div>
+  </div>
+
+  <!-- III. CONDITION -->
+  <div id="condition" class="tab-content">
+    <div class="section">
+      <h2>III. Condition Assignment</h2>
+      <label>Task Context</label><input type="text" id="taskContext">
+      <label>Machine/Technology</label><input type="text" id="machineTech">
+      <h3>Responsivity Condition</h3>
+      <div class="radio-group"><label><input type="radio" name="condition" value="high"> High</label><label><input type="radio" name="condition" value="low"> Low</label></div>
+      <label>Task Description (read to participant)</label><textarea id="taskDescription"></textarea>
+      <div class="nav-buttons"><button class="nav-btn prev" onclick="goToTab('thinkaloud')">&larr; Previous</button><button class="nav-btn next" onclick="goToTab('probing')">Next &rarr;</button></div>
+    </div>
+  </div>
+
+  <!-- IV. TIERED PROBING -->
+  <div id="probing" class="tab-content">
+    <div class="section">
+      <h2>IV. Tiered Probing &mdash; 22 MATRIX Items</h2>
+      <p style="margin-bottom:10px;font-size:13px"><strong>Think-aloud is the primary data source.</strong> Probes fill gaps. If think-aloud already answered a probe, note data &amp; skip. <strong style="color:#722F37;">Press N for quick notes &amp; probe reference!</strong></p>
+
+      <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <span class="tier-badge t1">TIER 1 &mdash; Mandatory</span>
+        <span class="tier-badge t2">TIER 2 &mdash; Conditional</span>
+      </div>
+
+      <div class="decision-rules">
+        <h4>&#x2696; Interviewer Decision Rules</h4>
+        <ol>
+          <li><strong>Default to probing when uncertain.</strong> Under-probing risks missing data; over-probing risks only minor redundancy.</li>
+          <li><strong>Don't re-ask what the think-aloud already answered.</strong> Note the data and skip/abbreviate.</li>
+          <li><strong>Flag construct accessibility vs. wording confusion.</strong> If paraphrase is accurate but difficulty persists, prioritize construct accessibility probe over clarity probe.</li>
+          <li><strong>Log all Tier 2 decisions</strong> in the Probe Decision Log (Section VIII).</li>
+        </ol>
+      </div>
+
+      <h3>Item-by-Item Flow</h3>
+      <div class="item-filter-bar">
+        <button class="filter-btn active" onclick="filterItems('all',this)">All 22</button>
+        <button class="filter-btn" onclick="filterItems('flagged',this)">Flagged</button>
+        <button class="expand-all-btn" onclick="toggleAllItems()">Expand / Collapse All</button>
+      </div>
+      <div id="matrixItemsContainer"></div>
+      <div class="nav-buttons"><button class="nav-btn prev" onclick="goToTab('condition')">&larr; Previous</button><button class="nav-btn next" onclick="goToTab('debrief')">Next &rarr;</button></div>
+    </div>
+  </div>
+
+  <!-- V. DEBRIEF -->
+  <div id="debrief" class="tab-content">
+    <div class="section">
+      <h2>V. Post-Interview Debrief</h2>
+      <div class="note-box"><strong>Time: 8&ndash;10 min.</strong> Qs 1&ndash;6 essential; 7&ndash;8 secondary.</div>
+      <h3>Dimensional Clarity <span class="priority-tag">Essential</span></h3>
+      <label>1. "What does 'Capability' mean to you in this questionnaire?"</label><textarea id="debrief1"></textarea>
+      <label>2. "What does 'Consistency' mean?"</label><textarea id="debrief2"></textarea>
+      <label>3. "How are those two different?"</label><textarea id="debrief3"></textarea>
+      <label>4. "Did answering both feel repetitive, or did they capture different things?"</label>
+      <div class="radio-group"><label><input type="radio" name="dimRepetitive" value="repetitive"> Repetitive</label><label><input type="radio" name="dimRepetitive" value="somewhat"> Somewhat different</label><label><input type="radio" name="dimRepetitive" value="clearly"> Clearly different</label></div>
+      <textarea id="debrief4explain" placeholder="Explanation"></textarea>
+      <label>5. "Was the distinction clearer for some questions? Which?"</label><textarea id="debrief5"></textarea>
+      <h3>Overall Experience <span class="priority-tag">Essential</span></h3>
+      <label>6a. "Did any questions feel repetitive?"</label><textarea id="debrief6a"></textarea>
+      <label>6b. "When you chose 'Not Interpretable,' what was usually the reason?"</label><textarea id="debrief6b"></textarea>
+      <label>6c. "Was the tool applicable to the [task] today?"</label><textarea id="debrief6c"></textarea>
+      <h3>Secondary Diagnostics <span class="priority-tag secondary">Secondary</span></h3>
+      <label>7. "Were there questions you understood but couldn't evaluate?"</label><textarea id="debrief7"></textarea>
+      <label>If yes &mdash; which?</label><input type="text" id="debrief7items">
+      <label>8. "How much were answers based on memories vs. impressions?"</label>
+      <div class="radio-group"><label><input type="radio" name="recallBasis" value="memories"> Mostly memories</label><label><input type="radio" name="recallBasis" value="mix"> Mix</label><label><input type="radio" name="recallBasis" value="impressions"> Mostly impressions</label></div>
+      <textarea id="debrief8"></textarea>
+      <h3>Closing</h3>
+      <label>9. "Anything else about your experience?"</label><textarea id="debrief9"></textarea>
+      <div class="nav-buttons"><button class="nav-btn prev" onclick="goToTab('probing')">&larr; Previous</button><button class="nav-btn next" onclick="goToTab('observation')">Next &rarr;</button></div>
+    </div>
+  </div>
+
+  <!-- VI. OBSERVATION -->
+  <div id="observation" class="tab-content">
+    <div class="section">
+      <h2>VI. Interviewer Observation Notes</h2>
+      <h3>Subject Characteristics</h3>
+      <div class="grid-2">
+        <div><label>Tech Experience</label><div class="radio-group"><label><input type="radio" name="techExp" value="novice"> Novice</label><label><input type="radio" name="techExp" value="intermediate"> Intermediate</label><label><input type="radio" name="techExp" value="expert"> Expert</label></div></div>
+        <div><label>Machine Familiarity</label><div class="radio-group"><label><input type="radio" name="familiarity" value="daily"> Daily</label><label><input type="radio" name="familiarity" value="weekly"> Weekly</label><label><input type="radio" name="familiarity" value="monthly"> Monthly</label><label><input type="radio" name="familiarity" value="rarely"> Rarely</label></div></div>
+      </div>
+      <label>Communication Style</label><div class="radio-group"><label><input type="radio" name="commStyle" value="verbose"> Verbose</label><label><input type="radio" name="commStyle" value="concise"> Concise</label><label><input type="radio" name="commStyle" value="needs-prompting"> Needs Prompting</label></div>
+      <h3>Response Patterns</h3>
+      <label>Items where subject paused longest</label><input type="text" id="pausedItems">
+      <label>Items where subject re-read question</label><input type="text" id="rereadItems">
+      <label>Items where subject asked for clarification</label><input type="text" id="clarificationItems">
+      <label>Items where subject gave "Not Interpretable"</label><input type="text" id="naItems">
+      <label>Items where subject showed visible confusion</label><input type="text" id="confusionItems">
+      <h3>Verbal Cues</h3>
+      <label>Frequent phrases</label><input type="text" id="verbalCues">
+      <label>Unsolicited comments</label><textarea id="unsolicitedComments"></textarea>
+      <h3>Non-Verbal Cues</h3>
+      <label>Confusion expressions</label><input type="text" id="facialCues">
+      <label>Fatigue signs (time)</label><input type="text" id="fatigueSigns">
+      <label>Engagement Level</label><div class="radio-group"><label><input type="radio" name="engagement" value="high"> High</label><label><input type="radio" name="engagement" value="medium"> Medium</label><label><input type="radio" name="engagement" value="low"> Low</label></div>
+      <div class="nav-buttons"><button class="nav-btn prev" onclick="goToTab('debrief')">&larr; Previous</button><button class="nav-btn next" onclick="goToTab('summary')">Next &rarr;</button></div>
+    </div>
+  </div>
+
+  <!-- VII. SUMMARY -->
+  <div id="summary" class="tab-content">
+    <div class="section">
+      <h2>VII. Post-Interview Summary</h2>
+      <p style="color:#722F37;font-weight:bold;margin-bottom:12px;">Complete within 24 hours.</p>
+      <div class="grid-2"><div><label>Participant</label><input type="text" id="summaryParticipant"></div><div><label>Date</label><input type="text" id="summaryDate"></div></div>
+      <h3>Dimensional Understanding</h3>
+      <label>Overall perception</label>
+      <div class="radio-group"><label><input type="radio" name="dimPerception" value="distinct"> Clearly distinct</label><label><input type="radio" name="dimPerception" value="overlapping"> Somewhat overlapping</label><label><input type="radio" name="dimPerception" value="same"> Same / couldn't distinguish</label></div>
+      <label>Notes</label><textarea id="dimNotes"></textarea>
+      <h3>Most Problematic Items (5&ndash;10)</h3>
+      <div id="problematicItems"><div class="item-row" style="background:#722F37;color:#fff;font-weight:700;grid-template-columns:50px 1fr 1fr 50px"><span>Item</span><span>What went wrong</span><span>Words/phrases</span><span></span></div></div>
+      <button class="add-btn" onclick="addProblematicItem()">+ Add</button>
+      <h3>"Not Interpretable" Selections</h3>
+      <div id="niSelections"><div class="item-row" style="background:#722F37;color:#fff;font-weight:700;grid-template-columns:50px 100px 1fr 50px"><span>Item</span><span>Reason</span><span>Explanation</span><span></span></div></div>
+      <button class="add-btn" onclick="addNISelection()">+ Add</button>
+
+      <h3>Comprehension Failure Types</h3>
+      <label>Unfamiliar terminology (T)</label><textarea id="failType_T" style="min-height:50px"></textarea>
+      <label>Ambiguous phrasing (A)</label><textarea id="failType_A" style="min-height:50px"></textarea>
+      <label>Complex syntax (S)</label><textarea id="failType_S" style="min-height:50px"></textarea>
+      <label>Scenario-item mismatch (M)</label><textarea id="failType_M" style="min-height:50px"></textarea>
+      <label>Construct inaccessibility (C)</label><textarea id="failType_C" style="min-height:50px"></textarea>
+
+      <h3>Recall Basis Overall Pattern</h3>
+      <div class="radio-group">
+        <label><input type="radio" name="recallPattern" value="E"> Primarily experiential (E)</label>
+        <label><input type="radio" name="recallPattern" value="G"> Primarily general impressions (G)</label>
+        <label><input type="radio" name="recallPattern" value="U"> Mixed (U)</label>
+        <label><input type="radio" name="recallPattern" value="N"> No basis articulated (N)</label>
+      </div>
+      <label>Notes</label><textarea id="recallPatternNotes"></textarea>
+
+      <h3>Secondary Diagnostic Notes</h3>
+      <label>Flagged "understood but couldn't evaluate"?</label>
+      <div class="radio-group"><label><input type="radio" name="constructAccess" value="yes"> Yes</label><label><input type="radio" name="constructAccess" value="no"> No</label></div>
+      <label>If yes, which?</label><input type="text" id="constructAccessItems">
+      <label>Recall type</label><div class="radio-group"><label><input type="radio" name="recallType" value="experiences"> Experiences</label><label><input type="radio" name="recallType" value="mix"> Mix</label><label><input type="radio" name="recallType" value="impressions"> Impressions</label></div>
+      <h3>Suggested Revisions</h3>
+      <label>Reword</label><textarea id="rewordItems"></textarea>
+      <label>Add examples</label><input type="text" id="exampleItems">
+      <label>Simplify</label><input type="text" id="simplifyItems">
+      <label>Remove</label><input type="text" id="removeItems">
+      <label>Merge</label><input type="text" id="mergeItems">
+      <h3>Quote Highlights</h3>
+      <div id="quotesContainer"></div>
+      <button class="add-btn" onclick="addQuote()">+ Add Quote</button>
+      <div class="nav-buttons"><button class="nav-btn prev" onclick="goToTab('observation')">&larr; Previous</button><button class="nav-btn next" onclick="goToTab('probelog')">Next: Probe Log &rarr;</button></div>
+      <button class="download-btn" onclick="downloadJSON()">&#x1F4E5; Download Data as JSON</button>
+    </div>
+  </div>
+
+  <!-- VIII. PROBE DECISION LOG -->
+  <div id="probelog" class="tab-content">
+    <div class="section">
+      <h2>VIII. Probe Decision Log</h2>
+      <p style="margin-bottom:12px;font-size:13px">Auto-populated from item data. Review for completeness. Tier 2 probe decisions support transparency and cross-interviewer consistency.</p>
+      <div id="probeLogTable" style="overflow-x:auto"></div>
+      <button class="add-btn" onclick="refreshProbeLog()" style="margin-bottom:15px">&#x1F504; Refresh Log</button>
+      <div class="nav-buttons"><button class="nav-btn prev" onclick="goToTab('summary')">&larr; Previous</button><button class="nav-btn next" disabled style="background:#28a745">&check; Complete</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAB -->
+<button class="quick-note-fab" onclick="togglePanel()" title="N to open">&#x270E;<span class="note-count" id="noteCount" style="display:none">0</span></button>
+<div class="overlay" id="overlay" onclick="togglePanel()"></div>
+
+<!-- Panel -->
+<div class="quick-note-panel" id="quickNotePanel">
+  <div class="panel-header"><div><h3>&#x1F4DD; Observations &amp; Probes</h3><div class="keyboard-hint">N to open &bull; Esc to close</div></div><button class="close-panel" onclick="togglePanel()">&times;</button></div>
+  <div class="panel-tabs">
+    <button class="panel-tab active" onclick="switchPanelTab('record')">&#x270E; Record</button>
+    <button class="panel-tab" onclick="switchPanelTab('reference')">&#x1F4D6; Probes</button>
+    <button class="panel-tab" onclick="switchPanelTab('history')">&#x1F4CB; History (<span id="notesCountTab">0</span>)</button>
+  </div>
+  <div class="panel-body">
+    <div class="panel-tab-content active" id="panelRecord">
+      <div class="quick-add-form">
+        <h4>Add Observation</h4>
+        <label style="font-size:12px;margin-bottom:6px">Triggers:</label>
+        <div class="trigger-buttons">
+          <button class="trigger-btn" onclick="selectTrigger(this,'Re-reads')">Re-reads</button>
+          <button class="trigger-btn" onclick="selectTrigger(this,'Unexpected answer')">Unexpected</button>
+          <button class="trigger-btn" onclick="selectTrigger(this,'Shows confusion')">Confusion</button>
+          <button class="trigger-btn" onclick="selectTrigger(this,'Selected NI')">NI</button>
+          <button class="trigger-btn" onclick="selectTrigger(this,'Clarification')">Clarification</button>
+          <button class="trigger-btn" onclick="selectTrigger(this,'Hesitation')">Hesitation</button>
+          <button class="trigger-btn" onclick="selectTrigger(this,'Construct access')">Construct</button>
+          <button class="trigger-btn" onclick="selectTrigger(this,'Recall quality')">Recall</button>
+          <button class="trigger-btn" onclick="selectTrigger(this,'Other')">Other</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:8px"><div style="width:60px"><label style="font-size:11px">Item</label><input type="text" id="quickNoteItem" placeholder="#" style="margin-bottom:0"></div><div style="flex:1"><label style="font-size:11px">Trigger</label><input type="text" id="currentTrigger" placeholder="Type or select" style="margin-bottom:0"></div></div>
+        <textarea class="quick-textarea" id="quickNoteText" placeholder="What did you observe?"></textarea>
+        <div id="suggestedProbe"><strong style="color:#4a6fa5">&#x1F4A1; Suggested:</strong> <span id="suggestedProbeText"></span></div>
+        <button class="save-note-btn" onclick="saveQuickNote()">&#x1F4BE; Save</button>
+      </div>
+    </div>
+    <div class="panel-tab-content" id="panelReference">
+      <div class="ref-section"><div class="ref-section-header" onclick="toggleRef(this)"><span class="tier-badge t1">T1</span> Mandatory Probes (every item)<span class="ref-toggle open">&#9662;</span></div>
+        <div class="ref-section-body open">
+          <div class="ref-probe-row"><span class="ref-when">Comprehension</span><span class="ref-ask">"Can you tell me in your own words what this question is asking?"</span></div>
+          <div class="ref-probe-row"><span class="ref-when">Retrieval</span><span class="ref-ask">"What information did you use to answer this?" (Code: E/G/U/N)</span></div>
+          <div class="ref-probe-row"><span class="ref-when">Difficulty</span><span class="ref-ask">"How easy or difficult was it to rate Capability / Consistency for this item?" (1-5)</span></div>
+        </div>
+      </div>
+      <div class="ref-section"><div class="ref-section-header" onclick="toggleRef(this)"><span class="tier-badge t2">T2</span> Conditional &mdash; Clarity<span class="ref-toggle">&#9662;</span></div>
+        <div class="ref-section-body">
+          <p style="margin-bottom:6px"><strong>Apply when:</strong> inaccurate paraphrase, hesitation/re-read, or unexplained uncertainty</p>
+          <div class="ref-quick-probe">"Was anything confusing or unclear about the wording?"</div>
+          <div class="ref-quick-probe">"Which terms were confusing?"</div>
+          <div class="ref-quick-probe">"Was it the sentence structure or specific words?"</div>
+        </div>
+      </div>
+      <div class="ref-section"><div class="ref-section-header" onclick="toggleRef(this)"><span class="tier-badge t2">T2</span> Conditional &mdash; Not Interpretable<span class="ref-toggle">&#9662;</span></div>
+        <div class="ref-section-body">
+          <p style="margin-bottom:6px"><strong>Apply when:</strong> participant selects NI (every time)</p>
+          <div class="ref-quick-probe">"Is that because (a) wording unclear, (b) doesn't apply, or (c) something else?"</div>
+          <div class="ref-quick-probe">If (c): "Can you tell me more?"</div>
+        </div>
+      </div>
+      <div class="ref-section"><div class="ref-section-header" onclick="toggleRef(this)"><span class="tier-badge t2">T2</span> Conditional &mdash; Construct Accessibility<span class="ref-toggle">&#9662;</span></div>
+        <div class="ref-section-body">
+          <p style="margin-bottom:6px"><strong>Apply when:</strong> difficulty but no wording problem, high NI item, or accurate paraphrase + uncertainty</p>
+          <div class="ref-quick-probe">"Even if worded perfectly, could you evaluate this quality in a system you've used?"</div>
+          <div class="ref-quick-probe">"Is this something you could observe, or more behind-the-scenes?"</div>
+          <div class="ref-quick-probe">"Does this feel like something you have an opinion about, or need special knowledge?"</div>
+        </div>
+      </div>
+      <div class="ref-section"><div class="ref-section-header" onclick="toggleRef(this)"><span class="tier-badge t2">T2</span> Conditional &mdash; Recall Quality<span class="ref-toggle">&#9662;</span></div>
+        <div class="ref-section-body">
+          <p style="margin-bottom:6px"><strong>Apply when:</strong> ambiguous retrieval, vague/hedged responses, or rotating subset</p>
+          <div class="ref-quick-probe">"Did you have a specific experience, or reasoning about what it probably does?"</div>
+          <div class="ref-quick-probe">"How confident your answer reflects what actually happens vs. what you assume?"</div>
+          <div class="ref-quick-probe">"If you'd just used [machine] 5 min ago, would your answer differ?"</div>
+        </div>
+      </div>
+      <div class="ref-section"><div class="ref-section-header" onclick="toggleRef(this)">&#x1F50D; Spontaneous Probes<span class="ref-toggle">&#9662;</span></div>
+        <div class="ref-section-body">
+          <div class="ref-probe-row"><span class="ref-when">Re-reads</span><span class="ref-ask">"What's making you go back to re-read?"</span></div>
+          <div class="ref-probe-row"><span class="ref-when">Unexpected</span><span class="ref-ask">"That's interesting, can you explain your thinking?"</span></div>
+          <div class="ref-probe-row"><span class="ref-when">Confusion</span><span class="ref-ask">"You looked uncertain, what's on your mind?"</span></div>
+          <div class="ref-probe-row"><span class="ref-when">Clarification</span><span class="ref-ask">Minimal clarification, then: "What specifically was unclear?"</span></div>
+          <div class="ref-probe-row"><span class="ref-when">Comment</span><span class="ref-ask">"Tell me more about that"</span></div>
+          <hr style="margin:8px 0;border:none;border-top:1px solid #eee">
+          <div class="ref-quick-probe">"Why did you choose that answer?"</div>
+          <div class="ref-quick-probe">"Can you walk me through your thinking?"</div>
+          <div class="ref-quick-probe">"What made you hesitate?"</div>
+          <div class="ref-quick-probe">"Is there something about [machine/task] that influenced your answer?"</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-tab-content" id="panelHistory">
+      <h4 style="color:#722F37;margin-bottom:10px">Saved (<span id="notesCountText">0</span>)</h4>
+      <div id="savedNotesList"><div class="empty-notes">No observations yet.</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('currentDateTime').textContent=new Date().toLocaleString();
+document.getElementById('interviewDate').value=new Date().toISOString().slice(0,16);
+
+const MI=[
+  {n:1,t:"Fulfill Capability"},{n:2,t:"Support Capacities"},{n:3,t:"Meet Expectations"},
+  {n:4,t:"Detect Misses"},{n:5,t:"Anticipate Misses"},{n:6,t:"Accommodate Tendencies"},
+  {n:7,t:"Discern Duties"},{n:8,t:"Detect Interdependencies"},{n:9,t:"Adapt Approach"},
+  {n:10,t:"Coordinate Cooperation"},{n:11,t:"Monitor Changes"},{n:12,t:"Situate Signals"},
+  {n:13,t:"Sustain Synergy"},{n:14,t:"Recognize Goals"},{n:15,t:"Distinguish Goals"},
+  {n:16,t:"Reconcile Tradeoffs"},{n:17,t:"Communicate Essentials"},{n:18,t:"Show Integrity"},
+  {n:19,t:"Exhibit Etiquette"},{n:20,t:"Attune Emotion"},{n:21,t:"Acknowledge Inability"},
+  {n:22,t:"Evolve Communication"}
+];
+
+const sugProbes={'Re-reads':'"What\'s making you go back to re-read?"','Unexpected answer':'"Can you explain your thinking?"','Shows confusion':'"You looked uncertain, what\'s on your mind?"','Selected NI':'"Is that because (a) wording, (b) doesn\'t apply, or (c) something else?"','Clarification':'"What specifically was unclear?"','Hesitation':'"What made you hesitate?"','Construct access':'"Even worded perfectly, could you evaluate this?"','Recall quality':'"Specific experience, or reasoning about what it probably does?"'};
+
+function buildItems(){
+  const c=document.getElementById('matrixItemsContainer');
+  MI.forEach(item=>{
+    const el=document.createElement('div');el.className='matrix-item';el.dataset.itemNum=item.n;
+    el.innerHTML=`
+    <div class="matrix-item-header" onclick="toggleItem(${item.n})">
+      <span class="item-number">${item.n}</span>
+      <span class="item-text">${item.t}</span>
+      <span class="item-toggle" id="toggle${item.n}">&#9662;</span>
+    </div>
+    <div class="matrix-item-body" id="body${item.n}">
+      <div class="response-dimension capability"><div class="dim-label cap">&#9679; Capability</div>
+        <div class="dim-row"><textarea id="cap_n_${item.n}" placeholder="Notes..." style="min-height:50px"></textarea><select id="cap_d_${item.n}"><option value="">Diff</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      </div>
+      <div class="response-dimension consistency"><div class="dim-label con">&#9679; Consistency</div>
+        <div class="dim-row"><textarea id="con_n_${item.n}" placeholder="Notes..." style="min-height:50px"></textarea><select id="con_d_${item.n}"><option value="">Diff</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      </div>
+      <!-- TIER 1 -->
+      <div class="tier-section"><div class="tier-header t1-header" onclick="togTier(this)"><span class="tier-badge t1">T1</span> Mandatory Probes (ask all 3)<span class="tier-toggle open">&#9662;</span></div>
+        <div class="tier-body open">
+          <label style="font-size:12px;font-weight:600">Comprehension</label>
+          <div class="script-box" style="margin:4px 0 8px;padding:8px 10px;font-size:12px">"Can you tell me in your own words what this question is asking?"</div>
+          <textarea id="t1_comp_${item.n}" placeholder="Participant's paraphrase..." style="min-height:45px"></textarea>
+          <label style="font-size:12px;font-weight:600">Retrieval</label>
+          <div class="script-box" style="margin:4px 0 8px;padding:8px 10px;font-size:12px">"What information did you use to answer this?"</div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap">
+            <select id="t1_recall_${item.n}" style="width:auto;margin-bottom:0"><option value="">Code</option><option value="E">E &ndash; Experiential</option><option value="G">G &ndash; General impression</option><option value="U">U &ndash; Mixed/Unclear</option><option value="N">N &ndash; No basis</option></select>
+            <input type="text" id="t1_recall_note_${item.n}" placeholder="Brief note..." style="flex:1;margin-bottom:0">
+          </div>
+          <label style="font-size:12px;font-weight:600">Difficulty</label>
+          <div class="script-box" style="margin:4px 0 4px;padding:8px 10px;font-size:12px">"How easy or difficult was it to rate Capability for this item?" then "How easy or difficult was it to rate Consistency for this item?" (1 = very easy, 5 = very difficult)</div>
+          <p style="font-size:11px;color:#888;margin-bottom:4px;font-style:italic">&#8593; Recorded in Capability &amp; Consistency sections above</p>
+        </div>
+      </div>
+      <!-- TIER 2 -->
+      <div class="tier-section"><div class="tier-header t2-header" onclick="togTier(this)"><span class="tier-badge t2">T2</span> Conditional Probes<span class="tier-toggle">&#9662;</span></div>
+        <div class="tier-body">
+          <!-- Clarity -->
+          <div class="t2-probe-block" id="t2_clarity_${item.n}_block">
+            <label style="font-size:12px;font-weight:700;color:#d97706">Clarity Probe</label>
+            <div class="t2-trigger-row">
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="clarity" onchange="togT2(${item.n},'clarity')"> Inaccurate paraphrase</label>
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="clarity" onchange="togT2(${item.n},'clarity')"> Hesitation/re-read</label>
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="clarity" onchange="togT2(${item.n},'clarity')"> Unexplained uncertainty</label>
+            </div>
+            <div id="t2_clarity_${item.n}_content" class="t2-probe-content"><textarea id="t2_clarity_${item.n}" placeholder="Clarity probe notes..." style="min-height:40px"></textarea></div>
+          </div>
+          <!-- Construct Accessibility -->
+          <div class="t2-probe-block" id="t2_construct_${item.n}_block">
+            <label style="font-size:12px;font-weight:700;color:#d97706">Construct Accessibility Probe</label>
+            <div class="t2-trigger-row">
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="construct" onchange="togT2(${item.n},'construct')"> Difficulty but no wording problem</label>
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="construct" onchange="togT2(${item.n},'construct')"> High NI item</label>
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="construct" onchange="togT2(${item.n},'construct')"> Accurate paraphrase + uncertainty</label>
+            </div>
+            <div id="t2_construct_${item.n}_content" class="t2-probe-content"><textarea id="t2_construct_${item.n}" placeholder="Construct accessibility notes..." style="min-height:40px"></textarea></div>
+          </div>
+          <!-- Recall Quality -->
+          <div class="t2-probe-block" id="t2_recall_${item.n}_block">
+            <label style="font-size:12px;font-weight:700;color:#d97706">Recall Quality Probe</label>
+            <div class="t2-trigger-row">
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="recall" onchange="togT2(${item.n},'recall')"> Ambiguous retrieval</label>
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="recall" onchange="togT2(${item.n},'recall')"> Vague/hedged response</label>
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="recall" onchange="togT2(${item.n},'recall')"> Rotating subset sample</label>
+            </div>
+            <div id="t2_recall_${item.n}_content" class="t2-probe-content"><textarea id="t2_recall_${item.n}" placeholder="Recall quality notes..." style="min-height:40px"></textarea></div>
+          </div>
+          <!-- NI -->
+          <div class="t2-probe-block" id="t2_ni_${item.n}_block">
+            <label style="font-size:12px;font-weight:700;color:#d97706">Not Interpretable Probe</label>
+            <div class="t2-trigger-row">
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="ni" onchange="togT2(${item.n},'ni')"> Cap selected NI</label>
+              <label><input type="checkbox" class="t2trig" data-item="${item.n}" data-probe="ni" onchange="togT2(${item.n},'ni')"> Con selected NI</label>
+            </div>
+            <div id="t2_ni_${item.n}_content" class="t2-probe-content">
+              <div class="radio-group" style="margin-bottom:6px"><label><input type="radio" name="ni_reason_${item.n}" value="a"> (a) Wording</label><label><input type="radio" name="ni_reason_${item.n}" value="b"> (b) Doesn't apply</label><label><input type="radio" name="ni_reason_${item.n}" value="c"> (c) Other</label></div>
+              <input type="text" id="t2_ni_explain_${item.n}" placeholder="Explanation">
+            </div>
+          </div>
+        </div>
+      </div>
+      <label style="margin-top:10px;font-size:12px">General notes</label>
+      <textarea id="gen_${item.n}" placeholder="Additional observations, quotes..." style="min-height:40px"></textarea>
+      <label style="font-size:11px;cursor:pointer;margin-top:4px"><input type="checkbox" id="flag_${item.n}" style="width:14px;height:14px"> &#x1F6A9; Flag problematic</label>
+    </div>`;
+    c.appendChild(el);
+    // Fatigue check after Item 11 (Tier 2 level — per paper & guide)
+    if(item.n===11) c.appendChild(mkFatigue());
+  });
+}
+
+function togT2(n,probe){
+  const trigs=document.querySelectorAll(`.t2trig[data-item="${n}"][data-probe="${probe}"]`);
+  const any=[...trigs].some(t=>t.checked);
+  const content=document.getElementById(`t2_${probe}_${n}_content`);
+  content.classList.toggle('show',any);
+}
+
+function togTier(header){header.querySelector('.tier-toggle').classList.toggle('open');header.nextElementSibling.classList.toggle('open');}
+
+function mkFatigue(){
+  const d=document.createElement('div');d.className='fatigue-card';
+  d.innerHTML=`<div class="fatigue-card-header" onclick="this.nextElementSibling.classList.toggle('open');this.querySelector('.fatigue-toggle').classList.toggle('open')"><span class="tier-badge t2">T2</span><span style="flex:1;font-weight:700;font-size:13px">Fatigue Check &mdash; After Item 11</span><span class="fatigue-toggle">&#9662;</span></div>
+  <div class="fatigue-card-body open"><div class="script-box">"How are you doing? Would you like a short break?"</div><label style="font-weight:600;color:#d97706;font-size:12px">Engagement</label><div class="radio-group"><label><input type="radio" name="fatigueEng" value="high"> High</label><label><input type="radio" name="fatigueEng" value="medium"> Medium</label><label><input type="radio" name="fatigueEng" value="low"> Low</label></div><div style="display:flex;flex-wrap:wrap;gap:14px;margin:8px 0"><label style="cursor:pointer;font-size:12px"><input type="checkbox" id="fatObs" style="width:14px;height:14px"> Fatigue observed</label><label style="cursor:pointer;font-size:12px"><input type="checkbox" id="brkOff" style="width:14px;height:14px"> Break offered</label><label style="cursor:pointer;font-size:12px"><input type="checkbox" id="brkTkn" style="width:14px;height:14px"> Break taken</label></div><label style="font-size:12px">Time / notes</label><input type="text" id="fatTime" placeholder="e.g., 35 min in"></div>`;
+  return d;
+}
+
+function refreshProbeLog(){
+  let html='<table class="probe-table" style="font-size:11px"><thead><tr><th>Item</th><th>Clarity</th><th>Construct</th><th>Recall Q</th><th>NI</th><th>NI Reason</th></tr></thead><tbody>';
+  MI.forEach(i=>{
+    const cl=[...document.querySelectorAll(`.t2trig[data-item="${i.n}"][data-probe="clarity"]`)].some(t=>t.checked);
+    const co=[...document.querySelectorAll(`.t2trig[data-item="${i.n}"][data-probe="construct"]`)].some(t=>t.checked);
+    const rc=[...document.querySelectorAll(`.t2trig[data-item="${i.n}"][data-probe="recall"]`)].some(t=>t.checked);
+    const ni=[...document.querySelectorAll(`.t2trig[data-item="${i.n}"][data-probe="ni"]`)].some(t=>t.checked);
+    const nir=getRadioValue(`ni_reason_${i.n}`);
+    html+=`<tr><td><strong>${i.n}</strong> ${i.t}</td><td style="text-align:center;color:${cl?'#16a34a':'#999'}">${cl?'&#10003; Y':'&ndash;'}</td><td style="text-align:center;color:${co?'#16a34a':'#999'}">${co?'&#10003; Y':'&ndash;'}</td><td style="text-align:center;color:${rc?'#16a34a':'#999'}">${rc?'&#10003; Y':'&ndash;'}</td><td style="text-align:center;color:${ni?'#16a34a':'#999'}">${ni?'&#10003; Y':'&ndash;'}</td><td style="text-align:center">${nir||'&ndash;'}</td></tr>`;
+  });
+  html+='</tbody></table>';
+  document.getElementById('probeLogTable').innerHTML=html;
+}
+
+let allExp=false;
+function toggleAllItems(){allExp=!allExp;MI.forEach(i=>{document.getElementById(`body${i.n}`).classList.toggle('open',allExp);document.getElementById(`toggle${i.n}`).classList.toggle('open',allExp);});document.querySelectorAll('.fatigue-card-body').forEach(e=>e.classList.toggle('open',allExp));document.querySelectorAll('.fatigue-card .fatigue-toggle').forEach(e=>e.classList.toggle('open',allExp));}
+function toggleItem(n){document.getElementById(`body${n}`).classList.toggle('open');document.getElementById(`toggle${n}`).classList.toggle('open');}
+function filterItems(m,btn){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.matrix-item').forEach(el=>{if(m==='all')el.style.display='';else el.style.display=document.getElementById(`flag_${el.dataset.itemNum}`)?.checked?'':'none';});document.querySelectorAll('.fatigue-card').forEach(el=>el.style.display=m==='all'?'':'none');}
+
+function switchPanelTab(t){document.querySelectorAll('.panel-tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel-tab-content').forEach(x=>x.classList.remove('active'));const m={record:0,reference:1,history:2};document.querySelectorAll('.panel-tab')[m[t]].classList.add('active');document.getElementById(t==='record'?'panelRecord':t==='reference'?'panelReference':'panelHistory').classList.add('active');if(t==='record')document.getElementById('quickNoteText')?.focus();}
+function toggleRef(h){h.querySelector('.ref-toggle').classList.toggle('open');h.nextElementSibling.classList.toggle('open');}
+
+let qn=[],pIC=0,qC=0,niC=0;
+const tabOrder=['setup','thinkaloud','condition','probing','debrief','observation','summary','probelog'];
+document.addEventListener('keydown',e=>{if((e.key==='n'||e.key==='N')&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();togglePanel();}if(e.key==='Escape'&&document.getElementById('quickNotePanel').classList.contains('open'))togglePanel();});
+function togglePanel(){document.getElementById('quickNotePanel').classList.toggle('open');document.getElementById('overlay').classList.toggle('show');if(document.getElementById('quickNotePanel').classList.contains('open'))switchPanelTab('record');}
+function selectTrigger(btn,trig){document.querySelectorAll('.trigger-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');document.getElementById('currentTrigger').value=trig;const sp=document.getElementById('suggestedProbe'),st=document.getElementById('suggestedProbeText');if(sugProbes[trig]){st.textContent=sugProbes[trig];sp.style.display='block';}else sp.style.display='none';}
+function saveQuickNote(){const trig=document.getElementById('currentTrigger').value.trim(),txt=document.getElementById('quickNoteText').value.trim(),itm=document.getElementById('quickNoteItem').value.trim();if(!txt){alert('Enter an observation');return;}qn.push({id:Date.now(),item:itm,trigger:trig||'General',text:txt,timestamp:new Date().toLocaleTimeString()});updateNL();document.getElementById('currentTrigger').value='';document.getElementById('quickNoteText').value='';document.getElementById('quickNoteItem').value='';document.querySelectorAll('.trigger-btn').forEach(b=>b.classList.remove('selected'));document.getElementById('suggestedProbe').style.display='none';document.getElementById('quickNoteText').focus();}
+function deleteQuickNote(id){qn=qn.filter(n=>n.id!==id);updateNL();}
+function updateNL(){const l=document.getElementById('savedNotesList'),c=qn.length;document.getElementById('notesCountText').textContent=c;document.getElementById('notesCountTab').textContent=c;const b=document.getElementById('noteCount'),f=document.querySelector('.quick-note-fab');if(c>0){b.textContent=c;b.style.display='flex';f.classList.add('has-notes');}else{b.style.display='none';f.classList.remove('has-notes');}if(!c){l.innerHTML='<div class="empty-notes">No observations yet.</div>';return;}l.innerHTML=qn.slice().reverse().map(n=>`<div class="saved-note"><button class="delete-note" onclick="deleteQuickNote(${n.id})">&times;</button>${n.item?`<span class="note-trigger">Item ${n.item}</span>`:''}<span class="note-trigger">${n.trigger}</span><div class="note-time">${n.timestamp}</div><div class="note-text">${n.text}</div></div>`).join('');}
+function showTab(id){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');const idx=tabOrder.indexOf(id);if(idx>=0)document.querySelectorAll('.nav-tab')[idx].classList.add('active');if(id==='probelog')refreshProbeLog();}
+function goToTab(id){showTab(id);window.scrollTo({top:0,behavior:'smooth'});}
+function addProblematicItem(){pIC++;const c=document.getElementById('problematicItems'),d=document.createElement('div');d.className='item-row';d.style.gridTemplateColumns='50px 1fr 1fr 50px';d.innerHTML=`<input type="text" placeholder="#" id="pI${pIC}"><input type="text" placeholder="What went wrong" id="pR${pIC}"><input type="text" placeholder="Words" id="pW${pIC}"><button class="remove-btn" onclick="this.parentElement.remove()">X</button>`;c.appendChild(d);}
+function addNISelection(){niC++;const c=document.getElementById('niSelections'),d=document.createElement('div');d.className='item-row';d.style.gridTemplateColumns='50px 100px 1fr 50px';d.innerHTML=`<input type="text" placeholder="#" id="nI${niC}"><select id="nR${niC}"><option value="">-</option><option value="W">Wording</option><option value="NA">Doesn't Apply</option><option value="I">Not Enough Info</option><option value="O">Other</option></select><input type="text" placeholder="Explanation" id="nE${niC}"><button class="remove-btn" onclick="this.parentElement.remove()">X</button>`;c.appendChild(d);}
+function addQuote(){qC++;const c=document.getElementById('quotesContainer'),d=document.createElement('div');d.style.cssText='display:flex;gap:8px;margin-bottom:8px';d.innerHTML=`<input type="text" placeholder="Exact quote" id="q${qC}" style="flex:1"><button class="remove-btn" onclick="this.parentElement.remove()">&times;</button>`;c.appendChild(d);}
+function getRadioValue(n){const s=document.querySelector(`input[name="${n}"]:checked`);return s?s.value:'';}
+
+function downloadJSON(){
+  const items=MI.map(i=>{
+    const t2trigs=(probe)=>[...document.querySelectorAll(`.t2trig[data-item="${i.n}"][data-probe="${probe}"]:checked`)].map(t=>t.parentElement.textContent.trim());
+    return{itemNumber:i.n,subCriteria:i.t,
+      capability:{notes:document.getElementById(`cap_n_${i.n}`)?.value||'',difficulty:document.getElementById(`cap_d_${i.n}`)?.value||''},
+      consistency:{notes:document.getElementById(`con_n_${i.n}`)?.value||'',difficulty:document.getElementById(`con_d_${i.n}`)?.value||''},
+      tier1:{comprehension:document.getElementById(`t1_comp_${i.n}`)?.value||'',recallBasis:document.getElementById(`t1_recall_${i.n}`)?.value||'',recallNote:document.getElementById(`t1_recall_note_${i.n}`)?.value||''},
+      tier2:{
+        clarity:{applied:t2trigs('clarity').length>0,triggers:t2trigs('clarity'),notes:document.getElementById(`t2_clarity_${i.n}`)?.value||''},
+        constructAccessibility:{applied:t2trigs('construct').length>0,triggers:t2trigs('construct'),notes:document.getElementById(`t2_construct_${i.n}`)?.value||''},
+        recallQuality:{applied:t2trigs('recall').length>0,triggers:t2trigs('recall'),notes:document.getElementById(`t2_recall_${i.n}`)?.value||''},
+        notInterpretable:{applied:t2trigs('ni').length>0,triggers:t2trigs('ni'),reason:getRadioValue(`ni_reason_${i.n}`),explanation:document.getElementById(`t2_ni_explain_${i.n}`)?.value||''}
+      },
+      generalNotes:document.getElementById(`gen_${i.n}`)?.value||'',flagged:document.getElementById(`flag_${i.n}`)?.checked||false
+    };
+  });
+  const data={
+    metadata:{exportDate:new Date().toISOString(),interviewer:document.getElementById('interviewerName').value,participantId:document.getElementById('participantId').value,date:document.getElementById('interviewDate').value,duration:document.getElementById('duration').value},
+    setup:{materials:{consent:document.getElementById('mat1').checked,demographic:document.getElementById('mat2').checked,y2Matrix:document.getElementById('mat3').checked,taskScenario:document.getElementById('mat4').checked,recording:document.getElementById('mat5').checked,noteTemplate:document.getElementById('mat6').checked,probeList:document.getElementById('mat7').checked,probeDecisionLog:document.getElementById('mat8').checked},scriptRead:document.getElementById('scriptRead').checked},
+    thinkAloud:{notes:document.getElementById('thinkaloudNotes').value,complete:document.getElementById('thinkaloudComplete')?.checked},
+    condition:{taskContext:document.getElementById('taskContext').value,machine:document.getElementById('machineTech').value,responsivity:getRadioValue('condition'),taskDescription:document.getElementById('taskDescription').value},
+    matrixItems:items,
+    spontaneousNotes:qn,
+    fatigue:{engagement:getRadioValue('fatigueEng'),observed:document.getElementById('fatObs')?.checked,breakOffered:document.getElementById('brkOff')?.checked,breakTaken:document.getElementById('brkTkn')?.checked,timePoint:document.getElementById('fatTime')?.value||''},
+    debrief:{dimClarity:{capMeaning:document.getElementById('debrief1').value,conMeaning:document.getElementById('debrief2').value,difference:document.getElementById('debrief3').value,repetitive:getRadioValue('dimRepetitive'),explanation:document.getElementById('debrief4explain').value,clarityByItem:document.getElementById('debrief5').value},experience:{repetitive:document.getElementById('debrief6a').value,niReason:document.getElementById('debrief6b').value,applicability:document.getElementById('debrief6c').value},secondary:{constructAccess:document.getElementById('debrief7').value,constructItems:document.getElementById('debrief7items').value,recallBasis:getRadioValue('recallBasis'),recallNotes:document.getElementById('debrief8').value},closing:document.getElementById('debrief9').value},
+    observations:{subject:{techExp:getRadioValue('techExp'),familiarity:getRadioValue('familiarity'),commStyle:getRadioValue('commStyle')},patterns:{paused:document.getElementById('pausedItems').value,reread:document.getElementById('rereadItems').value,clarification:document.getElementById('clarificationItems').value,ni:document.getElementById('naItems').value,confusion:document.getElementById('confusionItems').value},verbal:{phrases:document.getElementById('verbalCues').value,unsolicited:document.getElementById('unsolicitedComments').value},nonVerbal:{facial:document.getElementById('facialCues').value,fatigue:document.getElementById('fatigueSigns').value,engagement:getRadioValue('engagement')}},
+    summary:{participant:document.getElementById('summaryParticipant').value,date:document.getElementById('summaryDate').value,
+      dimUnderstanding:{perception:getRadioValue('dimPerception'),notes:document.getElementById('dimNotes').value},
+      problematicItems:[],niSelections:[],
+      comprehensionFailureTypes:{terminology:document.getElementById('failType_T').value,ambiguous:document.getElementById('failType_A').value,syntax:document.getElementById('failType_S').value,mismatch:document.getElementById('failType_M').value,constructInaccessibility:document.getElementById('failType_C').value},
+      recallBasisPattern:{code:getRadioValue('recallPattern'),notes:document.getElementById('recallPatternNotes').value},
+      secondaryDiagnostics:{flagged:getRadioValue('constructAccess'),items:document.getElementById('constructAccessItems')?.value||'',recallType:getRadioValue('recallType')},
+      revisions:{reword:document.getElementById('rewordItems').value,examples:document.getElementById('exampleItems').value,simplify:document.getElementById('simplifyItems').value,remove:document.getElementById('removeItems').value,merge:document.getElementById('mergeItems').value},
+      quotes:[]
+    }
+  };
+  for(let i=1;i<=pIC;i++){const el=document.getElementById(`pI${i}`);if(el)data.summary.problematicItems.push({item:el.value,reason:document.getElementById(`pR${i}`)?.value||'',words:document.getElementById(`pW${i}`)?.value||''});}
+  for(let i=1;i<=niC;i++){const el=document.getElementById(`nI${i}`);if(el)data.summary.niSelections.push({item:el.value,reason:document.getElementById(`nR${i}`)?.value||'',explanation:document.getElementById(`nE${i}`)?.value||''});}
+  for(let i=1;i<=qC;i++){const q=document.getElementById(`q${i}`);if(q?.value)data.summary.quotes.push(q.value);}
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`cognitive_interview_${data.metadata.participantId||'unknown'}_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);
+}
+
+buildItems();addProblematicItem();addNISelection();addQuote();
+</script>
+</body>
+</html>
